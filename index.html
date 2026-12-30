@@ -3,161 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冰箱小怪兽</title>
-<meta name="claude:search" content="食物到期提醒小工具。点图标记录冰箱冷藏或冷冻的食物，白青色小恐龙会按到期情况开心、肚子饿或生病，按时吃掉它就长大。">
+<title>我的钱包日记</title>
+<meta name="claude:search" content="个人记账和预算小工具。记录每天开销、管理水电费和订阅账单、查看本月总结和存钱目标，并显示今天还能花多少钱。">
 <style>
-:root{color-scheme:light;box-sizing:border-box;--bg:#eaf7f5;--card:#fff;--ink:#1f3f3d;--sub:#4f6f6c;--line:#bfe0dc;--teal:#2f7a75;--on:#fff;--red:#b23b34;--warn:#8a5d00;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1f1e;--card:#18302e;--ink:#e6f5f3;--sub:#a3c4c0;--line:#2d4f4c;--teal:#7fd0c8;--on:#082220;--red:#ee8a82;--warn:#e6b85a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1f1e;--card:#18302e;--ink:#e6f5f3;--sub:#a3c4c0;--line:#2d4f4c;--teal:#7fd0c8;--on:#082220;--red:#ee8a82;--warn:#e6b85a}
+:root{color-scheme:light;box-sizing:border-box;--bg:#f3f6f5;--card:#fff;--ink:#17302e;--sub:#5d7270;--line:#d9e3e1;--teal:#0f6e66;--on:#fff;--sun:#c98a12;--red:#c2453d;--blue:#3d6fb4;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b1a;--card:#182827;--ink:#e6f0ee;--sub:#9db3b0;--line:#2c4240;--teal:#4cc2b4;--on:#06211e;--sun:#e6b04a;--red:#ee8178;--blue:#86aee6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b1a;--card:#182827;--ink:#e6f0ee;--sub:#9db3b0;--line:#2c4240;--teal:#4cc2b4;--on:#06211e;--sun:#e6b04a;--red:#ee8178;--blue:#86aee6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC","Noto Sans SC",sans-serif}
-main{max-width:460px;margin:auto;padding:16px}
-h2{font-size:16px;margin:22px 0 8px}
-.box{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:14px}
-button,input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px;min-width:0}
-button{cursor:pointer}button:active{transform:scale(.95)}
-input{width:100%;margin-top:8px}
-.go,button[aria-pressed=true]{background:var(--teal);color:var(--on);border-color:var(--teal);font-weight:700}
-.foods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.foods button{font-size:13px;padding:8px 2px}.foods span{display:block;font-size:26px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}.item button{padding:6px 10px;font-size:14px}
+main{max-width:460px;margin:auto;padding:16px 16px 90px}
+h2{font-size:17px;margin:22px 0 8px}
+.hero{background:var(--teal);color:var(--on);border-radius:20px;padding:20px}
+.hero b{display:block;font-size:42px;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero.bad{background:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-top:8px;min-width:0}
+button{cursor:pointer}
+.go{background:var(--teal);color:var(--on);border:0;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row button{width:auto;margin:0;padding:4px 10px;font-size:14px}
 small{color:var(--sub);display:block}
-#foods>div:nth-of-type(1){--c:96,170,80}
-#foods>div:nth-of-type(2){--c:240,140,60}
-#foods>div:nth-of-type(3){--c:225,95,105}
-#foods>div:nth-of-type(4){--c:220,175,30}
-#foods>div:nth-of-type(5){--c:60,140,220}
-#foods>div:nth-of-type(6){--c:145,110,205}
-#foods .foods button[aria-pressed=false]{background:rgba(var(--c),.16);border-color:rgba(var(--c),.5)}
-#pet{background:linear-gradient(180deg,rgba(90,180,230,.22),rgba(250,200,90,.14) 60%,rgba(96,170,80,.2))}
-#list button[data-eat]{background:#2e7d46;border-color:#2e7d46;color:#fff;font-weight:700}
-#list button[data-edit]:not([data-edit='0']){background:#2868a8;border-color:#2868a8;color:#fff}
-#list button[data-remove]{background:#b23b34;border-color:#b23b34;color:#fff}
-#record{background:linear-gradient(135deg,rgba(250,200,90,.22),transparent 70%),var(--card)}
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='360' fill='none' stroke='%233f8f8a' stroke-opacity='.25' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 40c14 0 24 22 24 36s-10 22-24 22-24-8-24-22 10-36 24-36zM17 72l10-8 9 9 10-9 9 9 9-7'/%3E%3Cpath d='M205 70q-8-24 0-28t10 22q2-30 12-28t2 30q14-20 20-12t-14 24q-4 18-18 14t-12-22z'/%3E%3Cpath d='M60 200q50-70 110-20q20 0 24-22q6-16 22-8q12 10 0 18q-10 2-14 10q-8 42-42 46v18h-10v-18h-24v18h-10v-22q-30-4-56-20zM207 156h1'/%3E%3Cpath d='M205 300l30-55h22l30 55M235 245q4 14 10 2t12-2M240 232q-8-12 4-18M256 230q10-10 2-22'/%3E%3Cpath d='M30 320c-7-7 3-17 10-10l30 22c10-3 15 9 6 13c3 10-11 13-13 4l-30-22c-10 3-12-9-3-7z'/%3E%3C/svg%3E")}
-.box{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--line)}
-h2{display:flex;align-items:center;gap:8px}
-h2::after{content:'';flex:1;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' fill='none' stroke='%233f8f8a' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 12L14 2L28 12'/%3E%3C/svg%3E") repeat-x left center}
-#pet{position:relative;overflow:hidden;cursor:pointer}
-#pet .land{position:absolute;left:0;bottom:64px;width:100%;height:90px;animation:none;max-width:none;fill:none;stroke:var(--teal);stroke-width:1.5;opacity:.35}
-#pet div,#pet b,#pet small{position:relative}
-#say{min-height:1.5em;color:var(--teal);font-weight:700}
-.paw{position:fixed;font-size:22px;pointer-events:none;opacity:0;animation:paw 1.6s ease forwards;z-index:9}
-@keyframes paw{20%,70%{opacity:.8}}
-@media(prefers-reduced-motion:reduce){.paw{display:none}}
-#pet{text-align:center}#pet div>svg{width:200px;max-width:70%;animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}
-#pet.happyjump div>svg,#pet.happyjump canvas{animation:jump .7s}
-@keyframes bob{50%{transform:translateY(-6px) scale(1.02,.98)}}
-@keyframes jump{40%{transform:translateY(-30px)}70%{transform:translateY(0) scale(1.08,.92)}}
-@media(prefers-reduced-motion:reduce){#pet svg{animation:none!important}}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--blue)}
+nav[hidden],#fab[hidden],#pad[hidden]{display:none}
+nav button{font-size:13px}
+nav button[aria-current=true] svg{animation:wiggle .6s}
+@keyframes wiggle{30%{transform:scale(1.45) rotate(-12deg)}60%{transform:scale(1.15) rotate(10deg)}}
+.spark{position:fixed;width:11px;height:11px;margin:-5px;pointer-events:none;z-index:30;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(260deg) scale(.2);opacity:0}}
+#app.enter{animation:enter .4s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swap button{display:flex;align-items:center;justify-content:center;gap:6px}
+.swap button[aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:700}
+@media(prefers-reduced-motion:reduce){#app.enter,nav button[aria-current=true] svg{animation:none}}
+.nm{display:inline-block;font-size:18px;font-weight:700}
+.tag{display:inline-block;padding:1px 10px;border-radius:12px;background:rgba(96,140,70,.2);color:var(--ink);font-weight:700}
+.tag.t1{background:#b23b34;color:#fff}.tag.t2{background:#8a5d00;color:#fff}.tag.t3{background:#2868a8;color:#fff}
+.out{color:var(--red)}.in{color:var(--teal)}
+button[data-do=del],button[data-do=ldel],button[data-do=rmb]{background:#b23b34;border-color:#b23b34;color:#fff}
+button[data-do=lwin],button[data-do=pay]{background:#2868a8;border-color:#2868a8;color:#fff}
+.row{border-bottom-width:2px}
+nav{box-shadow:0 10px 24px rgba(30,50,25,.3),inset 0 0 0 1.5px rgba(214,232,190,.45)}
+nav button{position:relative;transition:transform .2s,background .2s}
+nav button:active{transform:scale(.92)}
+nav button[aria-current=true]{font-weight:700}
+nav button[aria-current=true]::before{content:'';position:absolute;top:-19px;left:50%;width:30px;height:22px;margin-left:-15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M15 22V10' stroke='%23466a38' stroke-width='2.5'/%3E%3Cpath d='M15 13C5 13 1 8 1 3c9 0 14 3 14 10z' fill='%237d9c66'/%3E%3Cpath d='M15 11c10 0 14-5 14-10-9 0-14 3-14 10z' fill='%23a9c98f'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;transform-origin:50% 100%;animation:sprout .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sprout{from{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){nav button[aria-current=true]::before{animation:none}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translate(5px,-4px)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+#fab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;margin:0;padding:0;display:grid;place-items:center;background:var(--teal);color:var(--on);border:0;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:15}
+#pad{position:fixed;right:14px;bottom:calc(148px + env(safe-area-inset-bottom,0px));width:236px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 10px 28px rgba(0,0,0,.25);z-index:15}
+#scr{text-align:right;font-size:24px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+#pad .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#pad .keys button{margin:0;padding:8px 0;border-radius:12px}
+.drive{animation:drive 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{transform:translateX(-170px)}}
+.pop{animation:pop 1s .5s both;transform-origin:255px 160px}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.08)}}
+.rise{animation:rise 2s both}
+@keyframes rise{from{transform:translateY(90px)}}
+.twinkle{animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.drive,.pop,.rise,.twinkle{animation:none}}
+textarea{width:100%;margin-top:8px;font:12px monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:50% 0;pointer-events:none;z-index:20;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.sway{animation:sway 3.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}}
+nav button{font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom,0px)}
+nav button{border:0;margin:0;background:none;color:var(--sub);padding:14px 0}
+nav button[aria-current=true]{color:var(--teal);font-weight:700}
+
+body{background:linear-gradient(180deg,rgba(124,92,230,.16),transparent 320px),var(--bg)}
+h2{display:flex;align-items:center;gap:6px}
+.box{border-radius:18px;box-shadow:0 6px 18px rgba(30,30,80,.07)}
+.hero{background:linear-gradient(135deg,#4b3fbf,#8b3fa8 55%,#c23b72);color:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 28px rgba(110,60,180,.3)}
+.hero.bad{background:linear-gradient(135deg,#a92f2f,#c4541d)}
+.hero .bar{background:rgba(255,255,255,.3);margin-top:14px}.hero .bar i{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border-radius:18px;padding:12px 14px;color:#fff;font-size:14px}.tile b{display:block;font-size:19px}
+.donut{width:150px;height:150px;border-radius:50%;margin:4px auto 12px;display:grid;place-items:center}
+.donut span{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips button{margin:0;padding:8px 2px}.chips button[aria-pressed=true]{background:var(--teal);color:var(--on);font-weight:700}
+
+:root{--bg:#f4f5f7;--card:#fff;--ink:#202b3c;--sub:#5f6b7a;--line:#e3e6ec;--teal:#101a2a;--on:#fff;--sun:#87600a;--red:#b23b34;--blue:#2f5a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1420;--card:#182235;--ink:#e8ecf2;--sub:#a3aebf;--line:#2b374d;--teal:#d9a441;--on:#101a2a;--sun:#e2b45c;--red:#ee8178;--blue:#8fb0de}}
+:root[data-theme=dark]{--bg:#0e1420;--card:#182235;--ink:#e8ecf2;--sub:#a3aebf;--line:#2b374d;--teal:#d9a441;--on:#101a2a;--sun:#e2b45c;--red:#ee8178;--blue:#8fb0de}
+body{background:var(--bg);font-variant-numeric:tabular-nums}
+main{padding:20px 18px 110px}
+h2{font-size:15px;margin:28px 0 10px;letter-spacing:.04em}
+.box{border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(16,26,42,.06)}
+.hero{background:#101a2a;border:1px solid #2b374d;border-top:3px solid #d9a441;border-radius:16px;box-shadow:0 10px 24px rgba(16,26,42,.18);padding:24px}
+.hero b{letter-spacing:-.01em;margin:6px 0}.hero.bad{background:#6e2520}
+.hero .bar{height:6px}.hero .bar i{background:#d9a441}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--sub)}
+.tile b{color:var(--ink);font-size:18px;margin-top:4px}
+.chips button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;font-size:14px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:11px}
+
+:root{--bg:#eeeee1;--card:#fbfbf5;--ink:#22331f;--sub:#56654f;--line:#dbe1cd;--teal:#466a38;--on:#fff;--sun:#7d5f17}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141b13;--card:#1e281c;--ink:#e8efe0;--sub:#a9b7a0;--line:#34432f;--teal:#a9c98f;--on:#17210f;--sun:#d9b96a}}
+:root[data-theme=dark]{--bg:#141b13;--card:#1e281c;--ink:#e8efe0;--sub:#a9b7a0;--line:#34432f;--teal:#a9c98f;--on:#17210f;--sun:#d9b96a}
+.box{border-radius:24px}.tile{border-radius:22px}input,select,button{border-radius:18px}
+.scene{padding:0;overflow:hidden}
+.hero{background:#2f4030;border:0;border-radius:28px}.hero .bar i{background:#b9d490}
+main{padding-bottom:130px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='480' fill='none' stroke='%237d9c66' stroke-opacity='.28' stroke-width='1.2'%3E%3Cpath d='M380 -10C300 20 250 80 240 170C330 150 385 90 380 -10ZM240 170C285 110 330 55 380 -10M265 135l50 -5M285 108l48 -8M265 135l-3 -45M285 108l4 -45M-20 250C50 260 100 310 110 390C30 380 -15 330 -20 250ZM110 390C70 340 30 295 -20 250M90 367l-48 -2M68 342l-42 -4M90 367l5 -40M110 390q15 40 0 100M200 500C210 420 260 370 330 360C330 430 280 490 200 500ZM200 500L330 360'/%3E%3C/svg%3E")}
+.box,.tile{border:1.2px solid #a9bb95;box-shadow:none}
+.grid button{border:1.2px solid #a9bb95;background:var(--card)}
+.hero{background-image:repeating-radial-gradient(circle at 105% -10%,transparent 0 22px,rgba(185,212,144,.22) 22px 23px)}
+h2::after{content:'';flex:1;height:1px;margin-left:8px;background:linear-gradient(90deg,#a9bb95,transparent)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:436px;margin:auto;background:#466a38;border:0;border-radius:36px;padding:6px;gap:4px}
+nav button{color:#fff;border-radius:30px}
+nav button[aria-current=true]{background:#f4f6ea;color:#2f4030}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.yr{border:1.5px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;font-size:14px}
+.yr b{display:block;font-size:15px}
+.yr:nth-child(1){background:rgba(96,170,80,.18)}.yr:nth-child(2){background:rgba(220,175,30,.2)}.yr:nth-child(3){background:rgba(240,140,60,.18)}
+.ratebox{margin-top:14px;padding:12px;border-radius:18px;border:2.5px solid #c98a12;background:rgba(220,175,30,.16)}
+.ratebox b{font-size:18px}
+.ratebox input{font-size:22px;font-weight:700;text-align:center}
 </style>
 </head>
 <body>
-<main>
-<div class="box" id="pet"></div>
-<h2>放东西进冰箱</h2>
-<div class="box">
-<div class="two" style="margin:0 0 10px"><button data-place="0">冷藏</button><button data-place="1">冷冻</button></div>
-<div id="foods"></div>
-<div id="form"></div>
-</div>
-<h2>冰箱里有什么</h2>
-<div class="box" id="list"></div>
-<h2>本月省食记录</h2>
-<div class="box" id="record"></div>
-<p><small>天数只是提醒参考，能不能吃请看、闻、检查包装日期，有疑问就别吃。冷藏请保持 4°C 或以下。提醒在打开页面时显示。记录只存在这个浏览器里。</small></p>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<main id="app"></main>
+<nav id="nav"></nav>
+<button id="fab" data-calc="open" aria-label="打开计算机" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
+<div id="pad" hidden><div id="scr" aria-live="polite">0</div><div class="keys"></div><button data-calc="use" class="go">用这个金额记账</button></div>
 <script>
-const KEY='fridgeMonster1';
-const F=[['🥬','叶菜',4,90],['🥕','瓜和根茎',7,90],['🍎','水果',5,90],['🥩','猪牛羊肉',3,90],['🍗','鸡鸭肉',1,90],['🐟','鱼虾海鲜',1,90],['🥚','带壳鸡蛋',21,0],['🥛','牛奶',5,90],['🧃','饮料',7,90],['🍱','剩菜熟食',3,60],['🫙','酱料',30,90],['✏️','等等',3,90],['🍅','番茄',7,0],['🥒','青瓜',5,0],['🍄','蘑菇',4,90],['🍌','香蕉',3,90],['🍇','葡萄',5,90],['🍓','草莓',3,90],['🍉','切开的西瓜',3,90],['🧀','芝士',14,90],['🥣','酸奶',7,30],['🍞','面包',5,90],['⬜','豆腐',3,90],['🫘','豆浆',3,0],['🥤','汽水',30,0],['☕','咖啡和茶',2,0]];
-const G=[['蔬菜',[0,1,12,13,14]],['水果',[2,15,16,17,18]],['肉和海鲜',[3,4,5]],['蛋、奶和豆腐',[6,7,19,20,22]],['饮料',[8,23,24,25]],['熟食和其他',[9,21,10,11]]];
-let S={items:[],good:0},place=0,pick=null,failed=false;
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.items))S=v}catch(e){}
-const $=i=>document.getElementById(i);
+const KEY='moneyDiary1';
+let S={income:0,save:0,goal:'',target:0,saved:0,logs:[],bills:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+let step=1,tab='welcome',editing=false,failed=false,pick=0;
+const $=id=>document.getElementById(id),num=id=>Math.max(0,parseFloat($(id).value)||0);
+const rm=n=>(n<0?'-':'')+'RM '+Math.abs(n).toFixed(2);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
-const left=x=>x.due-today();
-function dino(mood){
- const eyes=mood==='sick'?'<path d="M250 280l40 30m0-30l-40 30M390 280l40 30m0-30l-40 30" stroke="#1f3f3d" stroke-width="11" stroke-linecap="round"/>':'<g fill="#1f3f3d"><circle cx="268" cy="292" r="30"/><circle cx="412" cy="292" r="30"/></g><g fill="#fff"><circle cx="279" cy="281" r="11"/><circle cx="423" cy="281" r="11"/></g>';
- const brow=mood==='happy'?'M230 232L300 248M450 232L380 248':'M230 250L300 228M450 250L380 228';
- const mouth=mood==='happy'?'<path d="M352 359v12q0 12 12 12t12-12v-18z" fill="#fff" stroke="#24514e" stroke-width="4"/><path d="M295 345q45 30 90 0" fill="none" stroke="#24514e" stroke-width="8" stroke-linecap="round"/>':mood==='hungry'?'<ellipse cx="340" cy="372" rx="32" ry="27" fill="#24514e"/><path d="M482 260q18 30 0 40q-18-10 0-40" fill="#7cc8ea"/>':'<path d="M300 380q20-22 40 0t40 0" fill="none" stroke="#24514e" stroke-width="8" stroke-linecap="round"/>';
- return `<svg viewBox="120 30 520 510" role="img" aria-label="小恐龙"><path d="M490 430Q610 450 620 350Q560 400 500 350Z" fill="#cdeeea" stroke="#3f8f8a" stroke-width="6"/><g fill="#6fc4bc" stroke="#3f8f8a" stroke-width="6"><path d="M250 140q12-75 40-72t30 52zM315 120q17-80 43-78t32 80zM385 125q30-53 53-47t7 77zM500 225q65-10 62 15t-37 45z"/></g><g fill="#cdeeea" stroke="#3f8f8a" stroke-width="6"><ellipse cx="255" cy="505" rx="55" ry="30"/><ellipse cx="425" cy="505" rx="55" ry="30"/></g><path d="M340 110c140 0 200 110 200 220c0 130-80 185-200 185s-200-55-200-185c0-110 60-220 200-220z" fill="${mood==='sick'?'#e3eee4':'#eefbf9'}" stroke="#3f8f8a" stroke-width="7"/><ellipse cx="340" cy="430" rx="115" ry="66" fill="#d5f1ee"/><path d="${brow}" stroke="#24514e" stroke-width="20" stroke-linecap="round"/>${eyes}<g fill="#f6b9b4"><ellipse cx="205" cy="345" rx="30" ry="17"/><ellipse cx="475" cy="345" rx="30" ry="17"/></g>${mouth}</svg>`
-}
-let editing=0;
-const month=()=>new Date().toISOString().slice(0,7);
-const ymd=n=>new Date(n*864e5).toISOString().slice(0,10).replace(/-/g,'');
-const remindDay=x=>Math.max(today(),x.due-1);
-const title=x=>`吃掉${x.name}（冰箱小怪兽）`;
-const gcal=x=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title(x))}&dates=${ymd(remindDay(x))}/${ymd(remindDay(x)+1)}`;
-function ics(x){
- const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:fridge-monster','BEGIN:VEVENT',`UID:${x.id}@fridge`,`DTSTAMP:${ymd(today())}T000000Z`,`DTSTART;VALUE=DATE:${ymd(remindDay(x))}`,`DTEND;VALUE=DATE:${ymd(remindDay(x)+1)}`,`SUMMARY:${title(x).replace(/[\\;,]/g,' ')}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:冰箱提醒','TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='fridge.ics';document.body.appendChild(a);a.click();a.remove()
-}
-const count=(k,n)=>{S[k]=S[k]||{};S[k][month()]=(S[k][month()]||0)+n};
-let pet3d;
-function make3d(){
- try{
-  const T=THREE,r=new T.WebGLRenderer({alpha:true,antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(230,230);
-  const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50),g=new T.Group();cam.position.set(0,.2,7.4);sc.add(g);
-  sc.add(new T.HemisphereLight(0xffffff,0x5f9995,.85));const sun=new T.DirectionalLight(0xffffff,.45);sun.position.set(3,4,5);sc.add(sun);
-  const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.6}),ball=new T.SphereGeometry(1,40,32),skin=mat(0xeefbf9),dark=mat(0x1f3f3d),spike=mat(0x6fc4bc),mint=mat(0xcdeeea);
-  const add=(geo,m,p,s,rot)=>{const o=new T.Mesh(geo,m);o.position.set(...p);if(s)o.scale.set(...s);if(rot)o.rotation.set(...rot);g.add(o);return o};
-  add(ball,skin,[0,0,0],[1.5,1.58,1.42]);add(ball,mat(0xd5f1ee),[0,-.85,.9],[.95,.55,.45]);
-  for(const k of [-1,1]){add(ball,mint,[k*.7,-1.48,.35],[.5,.3,.6]);add(ball,skin,[k*1.45,-.45,.35],[.25,.5,.3],[0,0,k*.6]);add(ball,mat(0xff9fa6),[k*.9,-.06,1.12],[.32,.2,.1],[0,k*.65,0])}
-  for(let i=0;i<14;i++){const u=i/13,s=.24-u*.17;add(ball,mint,[0,-1.05+u*u*.75,-1.15-u*.95],[s,s,s])}
-  
-  [[0,1.68,.15,0],[0,1.55,-.55,-.45],[0,1.12,-1.14,-.9],[0,.45,-1.45,-1.4]].forEach(v=>add(ball,spike,v.slice(0,3),[.2,.27,.19],[v[3],0,0]));
-  const eyes=[-1,1].map(k=>add(ball,dark,[k*.5,.3,1.27],[.27,.31,.17]));
-  const shine=[-1,1].map(k=>add(ball,mat(0xffffff),[k*.5+.09,.43,1.45],[.11,.11,.05]));
-  const spark=[-1,1].map(k=>add(ball,mat(0xffffff),[k*.5-.09,.18,1.44],[.05,.05,.03]));
-  const brows=[-1,1].map(k=>add(ball,mat(0x4f8783),[k*.52,.8,1.23],[.14,.045,.05]));
-  const arc=new T.TorusGeometry(.27,.045,10,30,Math.PI);
-  const smile=add(arc,dark,[0,-.18,1.44],null,[0,0,Math.PI]),frown=add(arc,dark,[0,-.5,1.41]),open=add(ball,dark,[0,-.32,1.37],[.25,.22,.12]),tooth=add(ball,mat(0xffffff),[.11,-.45,1.43],[.055,.065,.04]);
-  let turn=0,drag=null;const el=r.domElement;el.style.cssText='display:block;margin:auto;touch-action:pan-y;max-width:100%';el.setAttribute('aria-label','3D 小恐龙，左右滑动可以转');
-  el.onpointerdown=e=>{drag=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(drag!=null){turn+=(e.clientX-drag)*.015;drag=e.clientX}};el.onpointerup=el.onpointercancel=()=>drag=null;
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  (function loop(t){requestAnimationFrame(loop);const s=calm?0:(t||0)/1000;g.rotation.y=turn+Math.sin(s*.8)*.35;g.position.y=Math.sin(s*2)*.07;r.render(sc,cam)})();
-  return{el,mood(m){const happy=m==='happy',sick=m==='sick';smile.visible=tooth.visible=happy;frown.visible=sick;open.visible=m==='hungry';skin.color.set(sick?0xdfeadb:0xeefbf9);eyes.forEach(o=>o.scale.y=sick?.05:.31);[...shine,...spark].forEach(o=>o.visible=!sick);brows.forEach((o,i)=>o.rotation.z=(i?1:-1)*(happy?-.05:-.3))}}
- }catch(e){return null}
-}
-function show3d(m){
- if(typeof THREE==='undefined')return;
- if(pet3d===undefined)pet3d=make3d();
- const flat=$('pet').querySelector(':scope>div>svg');
- if(pet3d&&flat){flat.replaceWith(pet3d.el);pet3d.mood(m)}
-}
+const cats=['饮食','交通','购物','娱乐','医疗','其他'];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){failed=true}render()}
+function calc(){
+ const d=new Date(),m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),today=m+'-'+String(d.getDate()).padStart(2,'0');
+ const logs=S.logs.filter(l=>l.d.startsWith(m));
+ const spent=logs.reduce((a,l)=>a+l.a,0),todaySpent=logs.filter(l=>l.d===today).reduce((a,l)=>a+l.a,0);
+ const bills=S.bills.reduce((a,b)=>a+(b.paid[m]??b.a),0);
+ const left=S.income-S.save-bills-spent;
+ const days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+ return{m,today,day:d.getDate(),logs,spent,todaySpent,bills,left,days,can:(left+todaySpent)/days-todaySpent}
+}
+const room=()=>Math.max(0,S.income/3-(S.debt||0));
+const note='<small>仅限参考，实际以银行批准为准。</small>';
+const field=(k,t,v)=>`<label><small>${t}</small><input type="number" inputmode="decimal" min="0" data-k="${k}" value="${v||''}"></label>`;
+const RATE={car:5.5,house:4.2},YEARS={car:[5,7,9],house:[25,30,35]};
+function result(kind){
+ if(!S.income)return '请先到“本月”填写每月收入。';
+ if(kind==='rent')return `每月租金上限约<h2>${rm(Math.min(S.income*.3,room()))}</h2>`+note;
+ if(!room())return '已有月供已达到参考上限，建议先减少还款。'+note;
+ const down=(S[kind]||{}).down||0;
+ let short=false;
+ const cards=YEARS[kind].map(y=>{const v=price(kind,y);if(kind==='house'&&down<v*.1)short=true;return `<div class="yr">${y} 年<b>RM ${Math.round(v).toLocaleString()}</b></div>`}).join('');
+ return `<p>${kind==='car'?'买得起的车价':'买得起的房价'}（每月供约 ${rm(room())}）</p><div class="yrs">${cards}</div>${short?'<small>房子通常要准备约 10% 头期款，头期不够的话，实际房价会更低。</small>':''}<small>年数越长，能借越多，利息总数也越高。</small>`+note
+}
+const loanBox=kind=>{const x=S[kind]||{};return field(kind+'.down','头期款 (RM)，没有可以不填',x.down)+`<div id="r_${kind}" aria-live="polite">${result(kind)}</div><div class="ratebox"><b>% 利率（可以改）</b><input type="number" inputmode="decimal" min="0" step="0.1" data-k="${kind}.rate" value="${x.rate||''}" placeholder="现在用 ${RATE[kind]}" aria-label="有效年利率 %"><small>空着就用假设值 ${RATE[kind]}%，填银行报给你的有效利率（EIR）更准。</small></div>`};
+const debtBox=()=>`<div class="box">每月收入：${rm(S.income)}${field('debt','已有月供（信用卡、学贷等，每月还多少）',S.debt)}<small>参考算法：所有月供合计不超过收入的三分之一。车和房都要买的话，两笔月供要加在一起算。</small></div>`;
+const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const catIcons=['M5 3v7a3 3 0 0 0 6 0V3M8 3v18M19 21V3c-3 2-4 6-3 11h3','M4 16v-5l2-5h12l2 5v5H4zM4 11h16M7 16v3M17 16v3','M5 8h14l-1 13H6L5 8zM9 8a3 3 0 0 1 6 0','M4 5h16v14H4zM10 9l5 3-5 3z','M9 4h6v5h5v6h-5v5H9v-5H4V9h5z','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'];
+const navIcons={home:'M4 11l8-7 8 7M6 10v10h12V10',bills:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',month:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',car:catIcons[1],house:'M4 21V9l8-6 8 6v12zM10 21v-6h4v6',lotto:'M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM9 7v11'};
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function deco(n,goal,night,layer){
+ const dot=(x,y,r,f,cl='')=>`<circle ${cl?`class="${cl}"`:''} cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+ if(layer===0){
+  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="float" fill="#fff" opacity="${night?.25:.9}"><circle cx="0" cy="6" r="10"/><circle cx="14" cy="0" r="14"/><circle cx="30" cy="6" r="11"/><rect y="6" width="30" height="11"/></g></g>`;
+  const sky=night?[[20,20],[70,60],[120,18],[235,30],[275,75],[345,90]].map(p=>dot(p[0],p[1],1.6,'#fff','twinkle')).join(''):'<path d="M108 45q6-7 12 0q6-7 12 0M236 68q5-6 10 0q5-6 10 0" fill="none" stroke="#56654f" stroke-width="1.5"/>';
+  return cloud(38,30,1)+cloud(228,22,.7)+sky+`<path d="M0 170q60-55 130-12q40-30 90-6q60-52 140-2v60H0z" fill="${night?'#56705a':'#bfd3a4'}"/>`
+ }
+ if(layer===1){
+  const pine=(x,y)=>`<path d="M${x} ${y-30}l12 18h-6l10 14h-32l10-14h-6z" fill="#5c7f49"/><rect x="${x-2}" y="${y+2}" width="4" height="7" fill="#8a6440"/>`;
+  let fence='';for(let x=98;x<=148;x+=10)fence+=`<path d="M${x} 190v-13l3-4 3 4v13z" fill="#fbf3e0"/>`;
+  return pine(122,166)+pine(236,168)+pine(344,166)+fence+'<path d="M98 182h56" stroke="#fbf3e0" stroke-width="2"/>'
+ }
+ let h='<path d="M60 190q10 14 40 25h-24q-20-12-24-25z" fill="#e6d5ae"/>';
+ [[12,200,'#f2b8b0'],[30,209,'#fff'],[104,208,'#e3a63c'],[190,205,'#f2b8b0'],[206,211,'#fff'],[246,207,'#e3a63c'],[334,203,'#f2b8b0'],[350,210,'#fff']].forEach(f=>h+=`<path d="M${f[0]} ${f[1]}v7" stroke="#466a38" stroke-width="1.5"/>`+dot(f[0],f[1],3.5,f[2])+dot(f[0],f[1],1.3,'#8a6440'));
+ for(const x of [20,158,200,340])h+=dot(x,192,8,'#7d9c66')+dot(x+9,194,6,'#6f9455');
+ if(goal>0)h+='<rect x="224" y="188" width="15" height="19" rx="4" fill="#fff" opacity=".85"/><rect x="226" y="184" width="11" height="5" fill="#c8875a"/>'+dot(231.5,200,5,'#e3a63c');
+ if(n>=1)h+='<g class="float"><path d="M128 112c-12-14-16 4-2 4c-12 6 0 14 2 2c2 12 14 4 2-2c14 0 10-18-2-4z" fill="#e39a6a"/></g>';
+ if(n>=3)h+='<g fill="#d9a066"><ellipse cx="160" cy="203" rx="10" ry="8"/><circle cx="168" cy="193" r="7"/><path d="M162 190l1-9 6 5M170 186l6-5 0 9"/></g><path d="M151 204q-10 0-7-12" fill="none" stroke="#d9a066" stroke-width="3"/>'+dot(166,192,1,'#22331f')+dot(171,192,1,'#22331f');
+ if(n>=5)h+='<ellipse cx="287" cy="207" rx="32" ry="7" fill="#8fc3cf"/><g class="float"><ellipse cx="284" cy="204" rx="9" ry="5" fill="#fff"/><circle cx="292" cy="198" r="4" fill="#fff"/><path d="M295 198l5 1-5 2z" fill="#e3a63c"/></g>';
+ if(n>=10)h+='<g class="float"><path d="M262 36l13 16-13 20-13-20z" fill="#e39a6a"/><path d="M262 72q-8 14 4 24t-2 26" fill="none" stroke="#56654f"/></g>';
+ return h
+}
+function garden(c){
+ const days=new Set([...S.logs.map(l=>l.d),...(S.zero||[])]),n=days.size;
+ const d=new Date();if(!days.has(c.today))d.setDate(d.getDate()-1);
+ let run=0;while(days.has(dayKey(d))){run++;d.setDate(d.getDate()-1)}
+ const goal=S.target?Math.min(1,S.saved/S.target):0,g=n>=14?1:n>=7?.85:n>=1?.7:.5;
+ const miles=[n>=1,S.income>0&&S.save>0,n>=7,goal>=.5,goal>=1],got=miles.filter(Boolean).length;
+ const car=price('car'),home=price('house'),h=new Date().getHours(),night=h<7||h>=19;
+ const lv=(v,a,b)=>!v?0:v<a?1:v<b?2:3,hl=lv(home,200000,500000),cl=lv(car,40000,90000);
+ const R=(34+goal*26)*g,cy=150-R;
+ const at=(i,k)=>{const a=i*2.4,r=R*k*Math.sqrt((i+.5)/12);return[180+Math.cos(a)*r,cy+Math.sin(a)*r]};
+ const leaves=Array.from({length:Math.min(run,12)},(_,i)=>{const[x,y]=at(i,.95);return `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#b9d490" transform="rotate(${i*47} ${x} ${y})"/>`}).join('');
+ const flowers=Array.from({length:got},(_,i)=>{const[x,y]=at(i*2+1,.8);return [0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-5}" rx="3.5" ry="5.5" fill="#f2b8b0" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3" fill="#e3a63c"/>`}).join('');
+ const dash='fill="none" stroke="#6f8a5c" stroke-width="2" stroke-dasharray="5 4"';
+ const house=!hl?`<path d="M30 190v-34l30-24 30 24v34z" ${dash}/>`:`<path d="M${36-hl*5} 190v-${30+hl*6}h${48+hl*10}v${30+hl*6}z" fill="#fbf3e0"/><path d="M${28-hl*5} ${162-hl*6}L60 ${134-hl*9}l${32+hl*5} 28z" fill="#c8875a"/><rect x="53" y="168" width="14" height="22" rx="3" fill="#466a38"/>`;
+ const car2=!cl?`<path d="M258 188v-12l14-2 10-10h22l12 10 12 2v12z" ${dash}/>`:`<path d="M256 188v-13l14-3 ${cl===3?'4-18h40l12 17':'11-11h22l12 11'} 10 3v14z" fill="${['','#7d9c66','#5e8290','#cda074'][cl]}"/><circle cx="272" cy="190" r="7" fill="#2f4030"/><circle cx="312" cy="190" r="7" fill="#2f4030"/>`;
+ const chip=(t,v)=>`<div class="tile">${t}<b>${v}</b></div>`;
+ return `<h2>${esc(S.name||'我')}的花园</h2><div class="box scene"><svg viewBox="0 0 360 215" width="100%" role="img" aria-label="存钱花园：大树、房子和车子" style="display:block"><rect width="360" height="215" fill="${night?'#3b4f45':'#dce8c8'}"/><circle class="rise" cx="315" cy="42" r="19" fill="${night?'#f4f1d8':'#f3c667'}"/>${deco(n,goal,night,0)}<path d="M0 184q90-20 180-6t180-4v41H0z" fill="#9db981"/>${deco(n,goal,night,1)}<g class="sway"><path d="M172 192l4-${192-cy}h8l4 ${192-cy}z" fill="#8a6440"/><circle cx="180" cy="${cy}" r="${R}" fill="#6f9455"/>${leaves}${flowers}</g><g class="pop">${house}</g><g class="drive">${car2}</g>${deco(n,goal,night,2)}</svg></div>
+<div class="grid">${chip('今天可花',S.income?rm(c.can):'—')}${chip('每月计划存',rm(S.save))}${chip('连续记账',run+' 天 · 叶子')}${chip('里程碑',got+' / 5 朵花')}</div>
+<div class="grid"><button data-tab="house">房子能力<br><b>${home==null?'点我解锁':rm(home)}</b></button><button data-tab="car">车子能力<br><b>${car==null?'点我解锁':rm(car)}</b></button></div>
+<p><b>花园解锁：</b>${[[1,'蝴蝶'],[3,'小猫'],[5,'池塘和小鸭'],[10,'风筝']].map(u=>n>=u[0]?u[1]+' ✓':u[1]+`（记账 ${u[0]} 天）`).join('、')}</p><p><small>记账让叶子长出来，存目标让大树变大。开花条件：记第一笔、设定存钱、记满 7 天、目标过半、目标达成。房车金额仅限参考。</small></p>${days.has(c.today)?'':'<button data-do="zero">今天没花钱，打卡</button>'}`
+}
+function score(c){
+ if(!S.income)return '';
+ const parts=[[Math.round(Math.min(1,S.save/S.income/.2)*40),40,'试着把收入的 20% 存起来。'],[c.left>=0?30:0,30,'这个月超支了，先暂停非必要的购物。'],[(S.debt||0)<=S.income/3?30:0,30,'月供超过收入三分之一，先别增加新贷款。']];
+ const total=parts.reduce((a,p)=>a+p[0],0),low=parts.filter(p=>p[0]<p[1])[0];
+ return `<h2>财务健康分</h2><div class="box"><b style="font-size:34px">${total}</b> / 100<div class="bar"><i style="width:${total}%;background:#8fae6e"></i></div><p>${low?low[2]:'目前状态很好。'}</p><small>仅限参考。按存钱比例、是否超支、月供高低计算。</small></div>`
+}
+function party(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<28;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=['#d9a441','#24865b','#b23b34','#2f5a8f'][i%4];p.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
+}
+function clean(o){
+ const n=v=>Math.max(0,Number(v)||0),t=v=>String(v||'').slice(0,60),loan=x=>x?{down:n(x.down),years:n(x.years),rate:n(x.rate)}:undefined;
+ if(!o||!Array.isArray(o.logs)||!Array.isArray(o.bills))throw 0;
+ return{cap:n(o.cap),lotto:(o.lotto||[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({id:n(x.id),d:x.d,k:t(x.k),cost:n(x.cost),win:n(x.win)})),income:n(o.income),save:n(o.save),target:n(o.target),saved:n(o.saved),debt:n(o.debt),goal:t(o.goal),name:t(o.name),photo:/^data:image\/[a-z]+;base64,[A-Za-z0-9+\/=]+$/.test(o.photo)?o.photo:'',car:loan(o.car),house:loan(o.house),
+ zero:(o.zero||[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)),
+ logs:o.logs.filter(l=>/^\d{4}-\d\d-\d\d$/.test(l.d)).map(l=>({id:n(l.id),d:l.d,a:n(l.a),c:t(l.c),n:t(l.n)})),
+ bills:o.bills.map(b=>({id:n(b.id),n:t(b.n),a:n(b.a),due:n(b.due),paid:Object.fromEntries(Object.entries(b.paid||{}).map(([k,v])=>[k,n(v)]))}))}
+}
+function price(kind,years){if(!S.income)return null;const m=room(),x=S[kind]||{},r=(x.rate||RATE[kind])/1200,k=(years||YEARS[kind][1])*12;return m?m*(1-Math.pow(1+r,-k))/r+(x.down||0):0}
+let kind='Toto';
+const money2=v=>Math.round(Math.max(0,Number(v)||0)*100)/100;
+const swap=t=>`<div class="swap">${[['car','我的车'],['house','我的房']].map(v=>`<button data-tab="${v[0]}" aria-pressed="${v[0]===t}">${svg(navIcons[v[0]])} ${v[1]}</button>`).join('')}</div>`;
+function burst(at,t){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const app=$('app');app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
+ const look={home:['#8fae6e','50% 0'],bills:['#5e8290','4px'],month:['#e3a63c','50%'],car:['#cda074','50%'],house:['#c8875a','4px'],lotto:['#f2b8b0','50%']}[t]||['#8fae6e','50%'];
+ for(let i=0;i<16;i++){const p=document.createElement('i'),a=i/16*Math.PI*2,d=50+Math.random()*60;p.className='spark';p.style.cssText=`left:${at.left+at.width/2}px;top:${at.top+at.height/2}px;background:${i%3?look[0]:'#f3c667'};border-radius:${look[1]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-30}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),900)}
+}
+const views={
+lotto(c){const all=S.lotto||[],sum=a=>a.reduce((t,x)=>[t[0]+x.cost,t[1]+x.win],[0,0]);
+const mo=sum(all.filter(x=>x.d.startsWith(c.m))),yr=sum(all.filter(x=>x.d.startsWith(c.m.slice(0,4))));
+const row=(t,v)=>`<div class="row"><span>${t}<small>花了 ${rm(v[0])}，中了 ${rm(v[1])}</small></span><b style="color:var(${v[1]<v[0]?'--red':'--ink'})">${v[1]<v[0]?'输':v[1]>v[0]?'赢':'持平'} ${rm(Math.abs(v[1]-v[0]))}</b></div>`;
+return `<h2>记录</h2><div class="box">${all.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>`<div class="row"><span><b class="nm tag ${x.k==='Toto'?'t1':x.k==='Magnum 4D'?'t2':'t3'}">${esc(x.k)}</b><small>${x.d}</small><b class="out">花 ${rm(x.cost)}</b>　<b class="in">中 ${rm(x.win)}</b></span><span><button data-do="lwin" data-i="${x.id}">填中奖</button> <button data-do="ldel" data-i="${x.id}">删除</button></span></div>`).join('')||'还没有记录。'}<small>开奖后要补填：先在下面“中了多少”输入金额，再按那一条的“填中奖”。</small></div>
+<h2>记一次</h2><div class="box"><div class="chips">${[...new Set(['Toto','Magnum 4D',...all.map(x=>x.k)]),'等等'].map(k=>`<button data-do="kind" data-v="${esc(k)}" aria-pressed="${k===kind}">${esc(k)}</button>`).join('')}</div>${kind==='等等'?'<input id="lk" maxlength="20" placeholder="自己写名字">':''}<input id="ld" type="date" value="${c.today}" aria-label="日期"><input id="lc" type="number" inputmode="decimal" placeholder="花了多少 (RM)"><input id="lw" type="number" inputmode="decimal" placeholder="中了多少（没中留空）"><button class="go" data-do="ladd">记下来</button></div>
+<p><small>只用来记账，不预测号码。这里的金额不会从“今天可花”里扣。</small></p>`},
+car(){return `${swap('car')}<h2>买车</h2>${debtBox()}<div class="box">${loanBox('car')}</div>`},
+house(){return `${swap('house')}${debtBox()}<h2>租屋</h2><div class="box" id="r_rent">${result('rent')}</div><h2>买房</h2><div class="box">${loanBox('house')}</div>`},
+guide(){
+const head=(t,d)=>`<div class="hero" style="margin-top:6vh">新手教程 第 ${step} 步，共 3 步<b style="font-size:26px">${t}</b>${d}</div><div class="box">`;
+if(step===1)return head('你一个月有多少钱？','填每月收入，工资加副业都算。')+`<input id="g" type="number" inputmode="decimal" placeholder="例如 3000" value="${S.income||''}"><p id="gm" role="alert"></p><button class="go" data-do="gnext">下一步</button><button data-do="gskip">以后再填</button></div>`;
+if(step===2)return head('这个月想存多少？','先留起来，剩下的才拿来花。不存可以填 0。')+`<input id="g" type="number" inputmode="decimal" placeholder="例如 500" value="${S.save||''}"><p id="gm" role="alert"></p><button class="go" data-do="gnext">下一步</button><button data-do="gback">上一步</button></div>`;
+return head('设置好了','接下来这样用：')+`<p><b>今天</b>：花钱后记一笔，看今天还能花多少。</p><p><b>账单</b>：加上水电费、Netflix、Spotify。</p><p><b>本月</b>：看总结，设定存钱目标。</p><button class="go" data-do="gnext">开始使用</button><button data-do="gback">上一步</button></div>`},
+welcome(){const set=editing||!S.name;
+return `<div class="hero" style="text-align:center;margin-top:8vh">${S.photo?`<img src="${esc(S.photo)}" alt="我的图片" style="width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #fff">`:'<svg viewBox="0 0 120 100" width="150" aria-hidden="true"><path d="M60 66V22" stroke="#cfe0b4" stroke-width="4"/><path d="M60 46C36 46 26 32 26 20c22 0 34 10 34 26zM60 38c24 0 34-14 34-28-22 0-34 12-34 28z" fill="#a9c98f"/><path d="M38 64h44l-7 30H45z" fill="#cda074"/></svg><br>'}<b style="font-size:28px">${S.name?esc(S.name):'欢迎'}</b>的钱包日记</div>
+<div class="box">${set?`<label><small>你的名字</small><input id="me" maxlength="30" value="${esc(S.name||'')}"></label><label><small>选一张图片（可不选）</small><input id="pic" type="file" accept="image/*"></label><button class="go" data-do="saveme">保存并进入</button>`:'<button class="go" data-do="enter">进入 →</button><button data-do="editme">改名字或图片</button><button data-do="tour">看新手教程</button>'}</div>`},
+home(c){
+const ic=catIcons.map(svg),col=['#466a38','#8fae6e','#cda074','#5e8290','#c8875a','#b7bfae'];
+const sums=cats.map(k=>c.logs.filter(l=>l.c===k).reduce((a,l)=>a+l.a,0));
+let at=0;const parts=sums.map((v,i)=>{const from=at;at+=c.spent?v/c.spent*100:0;return `${col[i]} ${from}% ${at}%`}).join(',');
+const usable=S.income-S.save-c.bills,used=usable>0?Math.min(100,c.spent/usable*100):0;
+const due=S.bills.filter(b=>b.paid[c.m]==null).sort((a,b)=>a.due-b.due).slice(0,3);
+const goal=S.target?Math.min(100,S.saved/S.target*100):0;
+return `${garden(c)}<div class="hero ${S.income&&c.can<0?'bad':''}">今天还可以花<b>${S.income?rm(c.can):'RM —'}</b>${S.income?`本月还剩 ${rm(c.left)}，还有 ${c.days} 天<div class="bar"><i style="width:${used}%"></i></div>可用预算已花 ${Math.round(used)}%`:'先到“本月”填写收入'}</div>
+<div class="grid">${[['收入',S.income,'#16704c'],['支出',c.spent,'#b4471b'],['账单',c.bills,'#2861ad'],['存钱',S.save,'#87600a']].map(t=>`<div class="tile" >${t[0]}<b>${rm(t[1])}</b></div>`).join('')}</div>
+${score(c)}<h2>记一笔</h2><div class="box"><div class="chips">${cats.map((k,i)=>`<button data-do="cat" data-i="${i}" aria-pressed="${i===pick}">${ic[i]} ${k}</button>`).join('')}</div><input id="a" type="number" inputmode="decimal" placeholder="金额 (RM)"><input id="n" placeholder="备注（可不填）"><button class="go" data-do="add">记下来</button></div>
+<h2>钱花在哪</h2><div class="box"><div class="donut" style="background:conic-gradient(${c.spent?parts:'var(--line) 0 100%'})"><span>${rm(c.spent)}</span></div>${sums.map((v,i)=>v?`<div class="row"><span><i class="dot" style="background:${col[i]}"></i>${cats[i]}</span><span>${rm(v)}</span></div>`:'').join('')||'记第一笔后，这里会出现彩色图表。'}</div>
+<h2>还没付的账单</h2><div class="box">${due.map(b=>`<div class="row"><span>${esc(b.n)}<small>每月 ${b.due} 号</small></span><span>${rm(b.a)}</span></div>`).join('')||'目前没有未付账单。到“账单”可以添加。'}</div>
+<h2>${S.goal?esc(S.goal):'我的目标'}</h2><div class="box">${S.target?`已存 ${rm(S.saved)} / ${rm(S.target)}<div class="bar"><i style="width:${goal}%;background:#d9a441"></i></div>完成 ${Math.floor(goal)}%`:'到“本月”设置一个想达成的目标。'}</div>
+<h2>买之前问一下</h2><div class="box"><input id="p" type="number" inputmode="decimal" placeholder="想买的东西多少钱？"><button data-do="ask">能买吗</button><p id="ans" role="status"></p></div>
+<h2>本月记录</h2><div class="box">${c.logs.slice().reverse().map(l=>`<div class="row"><span>${ic[cats.indexOf(l.c)]||''} <b class="nm">${esc(l.n||l.c)}</b><small><span class="tag">${esc(l.c)}</span> ${l.d}</small></span><span><b class="out">${rm(l.a)}</b> <button data-do="del" data-i="${l.id}">删除</button></span></div>`).join('')||'还没有记录。'}</div>`},
+bills(c){const total=S.bills.reduce((a,b)=>a+b.a,0);
+return `<h2>账单与订阅</h2><div class="box">每月大约 ${rm(total)}<small>一年大约 ${rm(total*12)}</small></div>
+<div class="box">${S.bills.map(b=>{const p=b.paid[c.m]!=null,st=p?['已付','teal']:c.day>b.due?['逾期','red']:b.due-c.day<=5?['快到期','sun']:['未付','sub'];
+return `<div class="row"><span>${esc(b.n)}<small>每月 ${b.due} 号，${rm(p?b.paid[c.m]:b.a)}，<strong style="color:var(--${st[1]})">${st[0]}</strong></small></span><span><button data-do="pay" data-i="${b.id}">${p?'撤销':'付了'}</button> <button data-do="rmb" data-i="${b.id}">删除</button></span></div>`}).join('')||'还没有账单。例如：电费、水费、Netflix、Spotify。'}</div>
+<h2>添加账单</h2><div class="box"><input id="bn" placeholder="名称，例如 Netflix"><input id="ba" type="number" inputmode="decimal" placeholder="每月大约金额"><input id="bd" type="number" min="1" max="31" placeholder="每月几号到期"><button class="go" data-do="bill">添加</button><small>水电费金额会变：点“付了”时可改成实际金额。</small><input id="actual" type="number" inputmode="decimal" placeholder="实际金额（留空＝预计金额）"></div>`},
+month(c){const pct=S.target?Math.min(100,S.saved/S.target*100):0;
+return `<h2>本月总结</h2><div class="box">${[['收入',S.income],['存钱',S.save],['账单与订阅',c.bills],['日常开销',c.spent],['剩下',c.left]].map(r=>`<div class="row"><span>${r[0]}</span><span>${rm(r[1])}</span></div>`).join('')}</div>
+<h2>钱花在哪</h2><div class="box">${cats.map(k=>{const v=c.logs.filter(l=>l.c===k).reduce((a,l)=>a+l.a,0);return v?`${k} ${rm(v)}<div class="bar"><i style="width:${v/c.spent*100}%"></i></div>`:''}).join('')||'记账后这里会显示分类。'}</div>
+<h2>我的目标${S.goal?'：'+esc(S.goal):''}</h2><div class="box">已存 ${rm(S.saved)} / ${rm(S.target)}<div class="bar"><i style="width:${pct}%;background:var(--sun)"></i></div>完成 ${Math.floor(pct)}%</div>
+<h2>备份与恢复</h2><div class="box"><button data-do="backup">生成备份文字</button><textarea id="bk" rows="3" aria-label="备份文字" placeholder="把备份文字复制保存；恢复时贴在这里"></textarea><button data-do="restore">从上面的文字恢复</button><p id="bkm" role="status"></p></div><h2>设置</h2><div class="box">${[['income','每月收入'],['save','这个月打算存'],['goal','目标名称'],['target','目标金额'],['saved','目前已存']].map(([k,t])=>`<label><small>${t}</small><input id="s_${k}" ${k==='goal'?'':'type="number" inputmode="decimal"'} value="${esc(S[k]||'')}"></label>`).join('')}<button class="go" data-do="set">保存设置</button></div>`}
+};
 function render(){
- const bad=S.items.filter(x=>left(x)<0).length,soon=S.items.filter(x=>left(x)>=0&&left(x)<=1).length;
- const mood=bad?'sick':soon?'hungry':'happy',lv=Math.min(5,1+Math.floor(S.good/5));
- $('pet').innerHTML=`<svg class="land" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80Q60 40 110 70L150 15h20l42 58Q260 45 300 68T400 55M150 15q5 12 10 2t10-2M20 80q-4-30 8-45q-18 4-22 18M28 35q16-6 24 8M28 35q4-18 20-18M370 56q0-20-10-32M370 56q4-22 20-28"/></svg><div id="say" aria-live="polite">戳戳我看看</div><div style="transform:scale(${.8+lv*.04})">${dino(mood)}</div><b>${bad?`我不舒服……有 ${bad} 样过期了`:soon?`咕噜咕噜，${soon} 样要快点吃！`:S.items.length?'冰箱好健康，开心！':'冰箱空空的，放点东西给我吧'}</b><small>Lv.${lv}，按时吃掉 ${S.good} 样${lv<5?`，再 ${lv*5-S.good} 样长大`:''}</small>${failed?'<small role="alert">无法保存，关掉后记录会消失。</small>':''}`;
- show3d(mood);
- document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.place===place));
- $('foods').innerHTML=G.map(g=>`<b style="display:block;margin:12px 0 6px">${g[0]}</b><div class="foods">${g[1].map(i=>{const f=F[i];return `<button data-food="${i}" aria-pressed="${i===pick}" ${place&&!f[3]?'disabled style="opacity:.4"':''}><span>${f[0]}</span>${f[1]}</button>`}).join('')}</div>`).join('');
- $('form').innerHTML=pick==null?'':`${pick===11?'<input id="name" maxlength="20" placeholder="食物名字">':''}<label><small>数量</small><input id="qty" type="number" min="1" value="1"></label><label><small>几天后到期（可以改；有包装日期就照日期算）</small><input id="days" type="number" inputmode="numeric" min="0" value="${F[pick][2+place]}"></label><button class="go" data-add style="width:100%;margin-top:8px">放进${place?'冷冻':'冷藏'}</button>`;
- $('list').innerHTML=S.items.slice().sort((a,b)=>a.due-b.due).map(x=>{const d=left(x),q=x.qty||1;return `<div class="item" style="display:block"><b>${F[x.f][0]} ${esc(x.name)} ×${q}</b><small style="color:var(${d<0?'--red':d<=1?'--warn':'--sub'})">${x.frozen?'冷冻':'冷藏'}，${d<0?`过期 ${-d} 天`:d===0?'今天到期':`还有 ${d} 天`}</small>${editing===x.id?`<label><small>还有几天到期</small><input id="ed" type="number" value="${d}"></label><label><small>数量</small><input id="eq" type="number" min="1" value="${q}"></label><button class="go" data-ok="${x.id}">保存</button> <button data-edit="0">取消</button>`:`${d<0?'':`<button data-eat="${x.id}">吃掉 1 份</button> `}<button data-edit="${x.id}">改</button> <button data-remove="${x.id}">${d<0?'丢掉了':'删除'}</button>${d<0?'':`<small style="margin-top:6px">提醒：<button data-ics="${x.id}">加到日历</button> <a style="color:var(--teal)" target="_blank" rel="noopener" href="${gcal(x)}">Google 日历</a></small>`}`}</div>`}).join('')||'还没有东西。先点上面的图标。';
- const m=month(),ate=(S.ate||{})[m]||0,waste=(S.waste||{})[m]||0;
- $('record').innerHTML=`及时吃掉 <b>${ate}</b> 份，丢掉 <b>${waste}</b> 份<small>${ate+waste?`及时吃掉的比例：${Math.round(ate/(ate+waste)*100)}%`:'吃掉或丢掉食物后，这里会记录。'}</small>`
+ $('app').innerHTML=(failed?'<p role="alert">这个浏览器无法保存资料，关闭后会消失。</p>':'')+views[tab](calc());
+ $('nav').hidden=tab==='welcome'||tab==='guide';
+ const off=tab==='welcome'||tab==='guide';$('fab').hidden=off;if(off)$('pad').hidden=true;
+ $('nav').innerHTML=[['home','今天'],['bills','账单'],['month','本月'],['car','能力'],['lotto','彩票']].map(([k,t])=>`<button data-tab="${k}" aria-current="${k===tab||(k==='car'&&tab==='house')}">${svg(navIcons[k])}${t}</button>`).join('')
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.place){place=+d.place;if(place&&pick!=null&&!F[pick][3])pick=null;render()}
- else if(d.food){pick=+d.food;render();$('form').scrollIntoView({block:'nearest',behavior:'smooth'})}
- else if('add' in d){const raw=$('days').value,n=Math.round(+raw);if(raw===''||!(n>=0&&n<=3650))return $('days').focus();const name=pick===11?$('name').value.trim():F[pick][1];if(!name)return $('name').focus();S.items.push({id:Date.now(),f:pick,name,frozen:!!place,due:today()+n,qty:Math.min(999,Math.max(1,Math.round(+$('qty').value)||1))});pick=null;save()}
- else if(d.ics){ics(S.items.find(x=>x.id===+d.ics))}
- else if('edit' in d){editing=+d.edit;render()}
- else if(d.ok){const x=S.items.find(v=>v.id===+d.ok),n=Math.round(+$('ed').value);if($('ed').value===''||!(n>=-365&&n<=3650))return;x.due=today()+n;x.qty=Math.min(999,Math.max(1,Math.round(+$('eq').value)||1));editing=0;save()}
- else if(d.eat){const x=S.items.find(v=>v.id===+d.eat);x.qty=(x.qty||1)-1;if(x.qty<1)S.items=S.items.filter(v=>v!==x);count('ate',1);S.good++;save();paws();scrollTo(0,0);$('pet').classList.remove('happyjump');void $('pet').offsetWidth;$('pet').classList.add('happyjump')}
- else if(d.remove){const x=S.items.find(v=>v.id===+d.remove);if(x&&left(x)<0)count('waste',x.qty||1);S.items=S.items.filter(x=>x.id!==+d.remove);save()}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.calc){press(b.dataset.calc);return}
+ if(b.dataset.tab){const at=b.getBoundingClientRect();tab=b.dataset.tab;render();scrollTo(0,0);burst(at,tab);return}
+ const i=+b.dataset.i,c=calc(),x=S.bills.find(v=>v.id===i);
+ if(b.dataset.do==='enter'){tab=S.income?'home':'guide';step=1;render();return}
+ if(b.dataset.do==='tour'){tab='guide';step=1;render();return}
+ if(b.dataset.do==='gskip'){tab='home';render();return}
+ if(b.dataset.do==='gback'){step--;render();return}
+ if(b.dataset.do==='gnext'){
+  if(step===1){const v=num('g');if(!v){$('gm').textContent='请输入大于 0 的金额。';return}S.income=v}
+  else if(step===2){const v=num('g');if(v>S.income){$('gm').textContent='存钱金额不能比收入多。';return}S.save=v}
+  else tab='home';
+  if(step<3)step++;save();scrollTo(0,0);return}
+ if(b.dataset.do==='editme'){editing=true;render();return}
+ if(b.dataset.do==='saveme'){const n=$('me').value.trim();if(!n)return $('me').focus();S.name=n;editing=false;tab=S.income?'home':'guide';step=1;save();scrollTo(0,0);return}
+ if(b.dataset.do==='zero'){S.zero=[...(S.zero||[]),calc().today];party();save();return}
+ if(b.dataset.do==='backup'){$('bk').value=JSON.stringify(S);$('bk').select();$('bkm').textContent='请长按全选，复制后存到备忘录。';return}
+ if(b.dataset.do==='restore'){try{const d=clean(JSON.parse($('bk').value));if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次：覆盖现在的资料';return}S=d;save()}catch(x){$('bkm').textContent='备份文字不完整，请重新复制。'}return}
+ if(b.dataset.do==='kind'){kind=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',v===b));const old=$('lk');if(kind==='等等'&&!old)b.parentNode.insertAdjacentHTML('afterend','<input id="lk" maxlength="20" placeholder="自己写名字">');else if(kind!=='等等'&&old)old.remove();return}
+ if(b.dataset.do==='ladd'){const cost=money2($('lc').value),k=kind==='等等'?$('lk').value.trim():kind;if(!k)return $('lk').focus();if(!cost)return $('lc').focus();S.lotto=[...(S.lotto||[]),{id:Date.now(),d:$('ld').value||calc().today,k,cost,win:money2($('lw').value)}];kind=k;save();return}
+ if(b.dataset.do==='lwin'){if($('lw').value===''){$('lw').focus();$('lw').scrollIntoView({block:'center'});return}const x=S.lotto.find(v=>v.id===+b.dataset.i);x.win=money2($('lw').value);save();return}
+ if(b.dataset.do==='ldel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='确定？';return}S.lotto=S.lotto.filter(v=>v.id!==+b.dataset.i);save();return}
+ if(b.dataset.do==='cat'){pick=i;b.parentNode.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',v===b));return}
+ switch(b.dataset.do){
+  case'add':if(!num('a'))return $('a').focus();S.logs.push({id:Date.now(),d:c.today,a:num('a'),c:cats[pick],n:$('n').value});party();break;
+  case'ask':{const p=num('p');if(!p)return;$('ans').textContent=!S.income?'先到“本月”填写收入。':p<=c.can?'可以买，在今天的额度内。':p<=c.left?'超过今天的额度。买了之后，接下来几天要省一点。':'这个月的预算不够，建议先等一等。';return}
+  case'del':S.logs=S.logs.filter(v=>v.id!==i);break;
+  case'bill':{const n=$('bn').value.trim(),due=Math.round(num('bd'));if(!n||!num('ba')||due<1||due>31)return $('bn').focus();S.bills.push({id:Date.now(),n,a:num('ba'),due,paid:{}});break}
+  case'pay':if(x.paid[c.m]!=null)delete x.paid[c.m];else x.paid[c.m]=num('actual')||x.a;break;
+  case'rmb':S.bills=S.bills.filter(v=>v.id!==i);break;
+  case'set':for(const k of['income','save','target','saved'])S[k]=num('s_'+k);S.goal=$('s_goal').value.trim();break;
+  default:return
+ }
+ save()
 });
-function paws(){for(let i=0;i<8;i++){const p=document.createElement('i');p.className='paw';p.textContent='🐾';p.style.left=(i*12+2)+'vw';p.style.top=(i%2?72:77)+'vh';p.style.animationDelay=i*.18+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3200)}}
-const TALK=['嗷呜！今天有好好吃饭吗？','别只买，记得吃哦。','我的眉毛很凶，心很软。','开冰箱前，先问问我。','咕……我不是饿，是在唱歌。'];
-let said=0;
-$('pet').addEventListener('click',()=>{$('say').textContent=TALK[said++%TALK.length];$('pet').classList.remove('happyjump');void $('pet').offsetWidth;$('pet').classList.add('happyjump');if(said%3===0)paws()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+document.addEventListener('input',e=>{
+ const k=e.target.dataset.k;if(!k)return;
+ const v=Math.max(0,parseFloat(e.target.value)||0),[g,f]=k.split('.');
+ if(f)S[g]={...S[g],[f]:v};else S[g]=v;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){failed=true}
+ for(const id of ['car','house','rent']){const el=$('r_'+id);if(el&&document.body.contains(el))el.innerHTML=result(id)}
+});
+let expr='';
+function solve(t){
+ const p=t.match(/\d*\.?\d+\.?|[+\-×÷]/g)||[];if(!p.length)return 0;
+ const a=[Number(p[0])];
+ for(let i=1;i+1<p.length;i+=2){const o=p[i],v=Number(p[i+1]);if(o==='×')a[a.length-1]*=v;else if(o==='÷')a[a.length-1]/=v;else a.push(o==='-'?-v:v)}
+ const r=a.reduce((x,y)=>x+y,0);return Number.isFinite(r)?Math.round(r*100)/100:NaN
+}
+function press(k){
+ if(k==='open'){$('pad').hidden=!$('pad').hidden;if(!$('pad').querySelector('.keys').innerHTML)$('pad').querySelector('.keys').innerHTML=['C','⌫','÷','×','7','8','9','-','4','5','6','+','1','2','3','=','0','.'].map(x=>`<button data-calc="${x}">${x}</button>`).join('');return}
+ if(k==='use'){const v=solve(expr);if(!(v>0))return;tab='home';render();$('a').value=v;$('pad').hidden=true;$('a').scrollIntoView({block:'center'});return}
+ if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){const v=solve(expr);expr=Number.isFinite(v)&&v>=0?String(v):''}
+ else if('+-×÷'.includes(k)){if(expr)expr=expr.replace(/[+\-×÷]$/,'')+k}
+ else if(k!=='.'||!/\.\d*$/.test(expr))expr+=k;
+ $('scr').textContent=expr||'0'
+}
+document.addEventListener('change',e=>{if(e.target.dataset.k==='cap')render()});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='pic'||!e.target.files[0])return;
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.name=$('me').value.trim();S.photo=cv.toDataURL('image/jpeg',.85);editing=true;save()};im.onerror=()=>e.target.insertAdjacentHTML('afterend','<small>这张图片读不了，请换 JPG 或 PNG。</small>');im.src=r.result};
+ r.readAsDataURL(e.target.files[0])
+});
 render();
 </script>
 </body>
